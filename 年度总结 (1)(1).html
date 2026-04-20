@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2626总流水数据库实时更新</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:微软雅黑}
+    body{background:#fff;padding:20px}
+    .title{text-align:center;font-size:28px;font-weight:bold;margin-bottom:20px}
+    table{width:100%;border-collapse:collapse;margin-bottom:20px}
+    th,td{border:1px solid #333;padding:8px;text-align:center;font-size:14px}
+    th{background:#4a7abc;color:#fff}
+    .quarter{width:45%;display:inline-block;vertical-align:top;margin-right:2%}
+    .charts{display:flex;justify-content:space-between;margin-top:20px;align-items:center}
+    canvas{max-height:300px}
+</style>
+</head>
+<body>
+<div class="title">2026.1-2626.4总流水</div>
+
+<!-- 1-12月收支表 -->
+<table>
+    <tr>
+        <th>月份</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th>
+        <th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th><th>合计</th>
+    </tr>
+    <tr>
+        <th>收入</th><td>1,360,782</td><td>1,400,000</td><td>900,000</td><td>待总结</td><td>0</td><td>0</td>
+        <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+    </tr>
+    <tr>
+        <th>支出</th><td>970,000</td><td>970,000</td><td>720,000</td><td>待总结</td><td>0</td><td>0</td>
+        <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+    </tr>
+    <tr>
+        <th>结余</th><td>390,782</td><td>430,000</td><td>180,000</td><td>待总结</td><td>0</td><td>0</td>
+        <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+    </tr>
+    <tr>
+        <th>收入占比</th><td>31.85%</td><td>32.77%</td><td>21.06%</td><td>0%</td><td>0%</td><td>0%</td>
+        <td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td>
+    </tr>
+    <tr>
+        <th>支出占比</th><td>36.47%</td><td>36.47%</td><td>27.07%</td><td>0%</td><td>0%</td><td>0%</td>
+        <td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td>
+    </tr>
+</table>
+
+<!-- 季度汇总 -->
+<div style="display:flex;gap:10px">
+    <table class="quarter">
+        <tr><th>季度</th><th>一季度</th><th>二季度</th><th>三季度</th><th>四季度</th></tr>
+        <tr><th>收入</th><td>3,660,782</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>支出</th><td>2,660,000</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>结余</th><td>1,000,782</td><td>0</td><td>0</td><td>0</td></tr>
+    </table>
+    <div style="width:50%">
+        <canvas id="barChart"></canvas>
+    </div>
+</div>
+
+<!-- 趋势折线图 -->
+<canvas id="lineChart" style="margin-top:20px"></canvas>
+
+<script>
+// 柱状图（收入、支出、结余）
+new Chart(document.getElementById('barChart'),{
+    type:'bar',
+    data:{
+        labels=['收入','支出','结余'],
+        datasets:[
+            {label:'2月',data:[1400,700,700],backgroundColor:'#4a7abc'}
+        ]
+    },options:{scales:{y:{beginAtZero:true}}}
+})
+
+// 折线趋势图
+new Chart(document.getElementById('lineChart'),{
+    type:'line',
+    data:{
+        labels:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        datasets:[
+            {label:'收入',data:[1500,1400,1200,2100,5555,3100,1400,2500,2400,1800,2500,2600],borderColor:'blue',backgroundColor:'rgba(0,0,255,0.1)',fill:true},
+            {label:'支出',data:[600,700,400,900,900,1200,600,1300,1500,800,1000,1200],borderColor:'red',backgroundColor:'rgba(255,0,0,0.1)',fill:true},
+            {label:'结余',data:[900,700,800,1200,4655,1900,800,1200,900,1000,1500,1400],borderColor:'green',backgroundColor:'rgba(0,255,0,0.1)',fill:true}
+        ]
+    },options:{scales:{y:{beginAtZero:true}}}
+})
+</script>
+</body>
+</html>
